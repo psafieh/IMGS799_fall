@@ -1,0 +1,16 @@
+*.img
+*.hdr
+*.hdf
+*.npy
+*.pt
+*.pth
+*.log
+*.cache
+*.png
+*.jpg
+*.tif
+runs/
+datasets/
+__pycache__/
+*.pyc
+.DS_Store

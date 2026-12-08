@@ -1,0 +1,23 @@
+<tasklist>
+  <reference>
+    <datetime type="absolute">2026-07-15T12:00:00.0000-05:00</datetime>
+  </reference>
+  <task>
+    <metadata>
+      <entry>
+        <name>Description</name>
+        <value><![CDATA[MX15 Test at time 0]]></value>
+      </entry>
+      <entry>
+        <name>Name</name>
+        <value><![CDATA[mx15_test]]></value>
+      </entry>
+    </metadata>
+    <start>
+      <datetime type="relative">0</datetime>
+    </start>
+    <stop>
+      <datetime type="relative">0</datetime>
+    </stop>
+  </task>
+</tasklist>

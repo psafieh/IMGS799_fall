@@ -1,0 +1,115 @@
+[
+  {
+    "medium_list": [],
+    "plugin_list": [
+      {
+        "name": "ChipMaker",
+        "inputs": {
+          "camera": {
+            "channellist": [
+              {
+                "name": "Red",
+                "minimum": 0.6,
+                "maximum": 0.7
+              },
+              {
+                "name": "Green",
+                "minimum": 0.5,
+                "maximum": 0.6
+              },
+              {
+                "name": "Blue",
+                "minimum": 0.4,
+                "maximum": 0.5
+              }
+            ],
+            "gsd_range": {
+              "minimum": 0.11,
+              "maximum": 0.14
+            },
+            "image_filename": {
+              "basename": "s0900nm",
+              "extension": "img"
+            },
+            "image_size": {
+              "x": 256,
+              "y": 256
+            },
+            "readout": {
+              "integration_time": 0.01
+            },
+            "truth": [
+              "scene_x",
+              "scene_y",
+              "scene_z",
+              "material_index",
+              "geometry_index",
+              "instance_index",
+              "scene_index",
+              "tag_abundance::person",
+              "tag_abundance::flotation",
+              "tag_abundance::vessel",
+              "tag_abundance::debris",
+              "tag_abundance::wildlife",
+              "tag_abundance::buoy",
+              "tag_abundance::rock"
+            ]
+          },
+          "setup": {
+            "count": 4,
+            "options": [
+              "make_meta"
+            ],
+            "random_seed": 1009004,
+            "report_filename": "s0900nm_log.csv",
+            "target_tags": [
+              "flotation",
+              "vessel",
+              "debris",
+              "wildlife",
+              "buoy",
+              "rock"
+            ]
+          },
+          "source": {
+            "azimuth_range": {
+              "minimum": 0,
+              "maximum": 360
+            },
+            "zenith_range": {
+              "minimum": 20,
+              "maximum": 50
+            }
+          },
+          "time_range": {
+            "minimum": 0,
+            "maximum": 0
+          },
+          "view": {
+            "azimuth_range": {
+              "minimum": 0,
+              "maximum": 360
+            },
+            "distance_range": {
+              "minimum": 500,
+              "maximum": 500
+            },
+            "offset_range": {
+              "minimum": 0,
+              "maximum": 10
+            },
+            "zenith_range": {
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        }
+      }
+    ],
+    "scene_list": [
+      {
+        "inputs": "./demo.scene"
+      }
+    ]
+  }
+]

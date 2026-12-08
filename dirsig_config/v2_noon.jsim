@@ -1,0 +1,79 @@
+[
+    {
+        "medium_list": [
+            {
+                "options": {
+                    "bounding_box_max": "+20000,+20000,  1",
+                    "bounding_box_min": "-20000,-20000,-20",
+                    "early_exit": "true",
+                    "early_exit_threshold": 1e-06,
+                    "force_average_volume": "true",
+                    "force_default_material": "true"
+                },
+                "plugin_list": [
+                    {
+                        "inputs": {
+                            "hdf_filename": "wave_surface.hdf"
+                        },
+                        "name": "HdfInterface"
+                    },
+                    {
+                        "inputs": {
+                            "iop_filename": "clear_water.iop"
+                        },
+                        "name": "IOPModel"
+                    }
+                ],
+                "type": "Water"
+            }
+        ],
+        "plugin_list": [
+            {
+                "inputs": {
+                    "backend": {
+                        "extract_profile": true,
+                        "modtran_profile": "New Profile",
+                        "name": "modtran_tape",
+                        "tape5_parameters": {
+                            "atmospheric_model": "MidLatitudeSummer",
+                            "boundary_aerosol_model": {
+                                "parameters": {
+                                },
+                                "type": "RuralVis23Km"
+                            },
+                            "multiple_scattering": {
+                                "type": "None"
+                            }
+                        }
+                    },
+                    "hdf_filename": "mls_rural_23km_noon.adb.hdf",
+                    "info": {
+                        "author": "",
+                        "description": "",
+                        "name": "",
+                        "organization": ""
+                    }
+                },
+                "name": "NewAtmosphere"
+            },
+            {
+                "inputs": {
+                },
+                "name": "SpiceEphemeris"
+            },
+            {
+                "inputs": {
+                    "motion_filename": "mx15_nadir_500alt.ppd",
+                    "platform_filename": "mx15.platform",
+                    "tasks_filename": "mx15_noon.tasks"
+                },
+                "name": "BasicPlatform"
+            }
+        ],
+        "scene_list": [
+            {
+                "inputs": "./demo.scene"
+            }
+        ]
+    }
+]

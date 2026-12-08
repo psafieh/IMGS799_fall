@@ -1,0 +1,122 @@
+<platform>
+  <metadata>
+    <entry>
+      <name>Author(s)</name>
+      <value><![CDATA[Peter Safieh]]></value>
+    </entry>
+    <entry>
+      <name>Description</name>
+      <value><![CDATA[CC-295 Kingfisher MX-15 EO channel, search-mode wide FOV]]></value>
+    </entry>
+    <entry>
+      <name>Name</name>
+      <value><![CDATA[MX15]]></value>
+    </entry>
+    <entry>
+      <name>Organization</name>
+      <value><![CDATA[RCAF]]></value>
+    </entry>
+  </metadata>
+  <clocktable/>
+  <attachment>
+    <affinetransform/>
+    <mount name="Turret Mount" type="static">
+      <data angularunits="radians" rotationorder="xyz">
+        <xrotation>0.00000000e+00</xrotation>
+        <yrotation>0.00000000e+00</yrotation>
+        <zrotation>0.00000000e+00</zrotation>
+      </data>
+      <attachment>
+        <affinetransform/>
+        <instrument name="MX15" type="generic">
+          <properties>
+            <focallength>20</focallength>
+          </properties>
+          <focalplane enabled="true" name="EO">
+            <capturemethod name="Simple" type="simple">
+              <samplestrategy type="central">
+                <hypersamplingmultiplier>1</hypersamplingmultiplier>
+              </samplestrategy>
+              <imagefile areaunits="cm2" fluxunits="watts">
+                <basename>MX15_EO</basename>
+                <extension>img</extension>
+                <schedule>simulation</schedule>
+                <datatype>5</datatype>
+                <defaultbands>2, 1, 0</defaultbands>
+              </imagefile>
+              <spectralresponse>
+                <bandpass spectralunits="microns">
+                  <minimum>0.40</minimum>
+                  <maximum>0.72</maximum>
+                  <delta>0.001</delta>
+                </bandpass>
+                <channellist>
+                  <channel bias="0" gain="1" name="Blue" normalize="true" shape="gaussian">
+                    <center>0.470</center>
+                    <width>0.02973</width>
+                    <polarizer type="none"/>
+                    <dataoutput type="total"/>
+                  </channel>
+                  <channel bias="0" gain="1" name="Green" normalize="true" shape="gaussian">
+                    <center>0.550</center>
+                    <width>0.03397</width>
+                    <polarizer type="none"/>
+                    <dataoutput type="total"/>
+                  </channel>
+                  <channel bias="0" gain="1" name="Red" normalize="true" shape="gaussian">
+                    <center>0.650</center>
+                    <width>0.03822</width>
+                    <polarizer type="none"/>
+                    <dataoutput type="total"/>
+                  </channel>
+                </channellist>
+              </spectralresponse>
+              <spatialresponse spatialsampling="subsamples" spectralunits="microns" xsubelements="1" ysubelements="1">
+                <entry type="uniform">
+                  <spectralpoint>0.4</spectralpoint>
+                  <xwidth>1</xwidth>
+                  <ywidth>1</ywidth>
+                  <totalweight>1</totalweight>
+                </entry>
+              </spatialresponse>
+            </capturemethod>
+            <detectorarray spatialunits="microns">
+              <clock temporalunits="hertz" type="independent">
+                <rate>30</rate>
+                <offset>0</offset>
+              </clock>
+              <xelementcount>1920</xelementcount>
+              <yelementcount>1080</yelementcount>
+              <xelementsize>5.000000</xelementsize>
+              <yelementsize>5.000000</yelementsize>
+              <xelementspacing>5.000000</xelementspacing>
+              <yelementspacing>5.000000</yelementspacing>
+              <xarrayoffset>0.000000</xarrayoffset>
+              <yarrayoffset>0.000000</yarrayoffset>
+              <xflipaxis>0</xflipaxis>
+              <yflipaxis>0</yflipaxis>
+            </detectorarray>
+            <truthcollection>
+              <enabled>true</enabled>
+              <name>Collection1</name>
+              <imagefile>
+                <basename>MX15_EO_Truth</basename>
+                <extension>img</extension>
+                <schedule>simulation</schedule>
+              </imagefile>
+              <collectorlist>
+                <collector>
+                  <name>Intersection</name>
+                </collector>
+                <collector>
+                  <name>Material</name>
+                </collector>
+              </collectorlist>
+            </truthcollection>
+          </focalplane>
+        </instrument>
+      </attachment>
+      <rotationdeviates/>
+    </mount>
+  </attachment>
+</platform>
